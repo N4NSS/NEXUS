@@ -27,7 +27,7 @@ import {
 // FIREBASE CONFIGURATION
 // =====================================
 
- const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyAnjnLl-cDXk3RzoocXVmAdQfrxX4VYAeI",
   authDomain: "nexus-50018.firebaseapp.com",
   projectId: "nexus-50018",
@@ -187,6 +187,7 @@ function openPage(name) {
 
   pages.forEach(page => {
     const element = $(page + "Page");
+
     if (element) {
       element.classList.toggle("hidden", page !== name);
     }
@@ -222,9 +223,11 @@ function makeStoryCard(story) {
   const card = document.createElement("article");
   card.className = "story-card";
 
+  // Judul cerita
   const title = document.createElement("h3");
   title.textContent = story.title || "Tanpa judul";
 
+  // Informasi cerita
   const meta = document.createElement("div");
   meta.className = "story-meta";
 
@@ -241,33 +244,28 @@ function makeStoryCard(story) {
     (story.category || "Lainnya") + " • " +
     visibility;
 
-  const excerpt = document.createElement("p");
-  excerpt.className = "story-excerpt";
+  // Isi cerita tersembunyi
+  const fullText = document.createElement("p");
+  fullText.className = "story-full hidden";
+  fullText.textContent = story.content || "";
 
-  const content = story.content || "";
-  excerpt.textContent = content.length > 160
-    ? content.slice(0, 160) + "..."
-    : content;
-
-  card.append(title, meta, excerpt);
-
+  // Tombol baca
   const readButton = document.createElement("button");
   readButton.className = "read-button";
   readButton.type = "button";
   readButton.textContent = "READ STORY";
 
-  const fullText = document.createElement("p");
-  fullText.className = "story-full hidden";
-  fullText.textContent = content;
-
   readButton.addEventListener("click", () => {
     const opening = fullText.classList.contains("hidden");
 
     fullText.classList.toggle("hidden", !opening);
-    readButton.textContent = opening ? "CLOSE STORY" : "READ STORY";
+
+    readButton.textContent = opening
+      ? "CLOSE STORY"
+      : "READ STORY";
   });
 
-  card.append(readButton, fullText);
+  card.append(title, meta, readButton, fullText);
 
   return card;
 }
@@ -296,24 +294,57 @@ function displayStories(containerId, stories, emptyText) {
 }
 
 // =====================================
+// SKELETON SHIMMER
+// =====================================
+
+function showStorySkeleton(containerId, count = 3) {
+  const container = $(containerId);
+  if (!container) return;
+
+  container.replaceChildren();
+
+  for (let i = 0; i < count; i++) {
+    const card = document.createElement("article");
+    card.className = "skeleton-card";
+
+    const title = document.createElement("div");
+    title.className = "skeleton skeleton-title";
+
+    const meta = document.createElement("div");
+    meta.className = "skeleton skeleton-meta";
+
+    const text1 = document.createElement("div");
+    text1.className = "skeleton skeleton-text";
+
+    const text2 = document.createElement("div");
+    text2.className = "skeleton skeleton-text short";
+
+    const button = document.createElement("div");
+    button.className = "skeleton skeleton-button";
+
+    card.append(title, meta, text1, text2, button);
+    container.appendChild(card);
+  }
+}
+
+// =====================================
 // LOAD STORIES
 // =====================================
 
 async function loadStories() {
-  const feed = $("exploreFeed");
-  if (feed) feed.textContent = "Memuat cerita...";
+  showStorySkeleton("exploreFeed", 3);
+  showStorySkeleton("publicFeed", 3);
+  showStorySkeleton("homeFeed", 2);
 
   try {
     let storiesQuery;
 
     if (currentUser) {
-      // Anggota login dapat membaca cerita publik dan anggota.
       storiesQuery = query(
         collection(db, "posts"),
         orderBy("createdAt", "desc")
       );
     } else {
-      // Pengunjung hanya mengambil cerita publik.
       storiesQuery = query(
         collection(db, "posts"),
         where("visibility", "==", "public"),
@@ -339,7 +370,8 @@ async function loadStories() {
 
     ["exploreFeed", "publicFeed", "homeFeed"].forEach(id => {
       if ($(id)) {
-        $(id).textContent = "Gagal memuat cerita: " + errorMessage;
+        $(id).textContent =
+          "Gagal memuat cerita: " + errorMessage;
       }
     });
   }
@@ -445,7 +477,10 @@ $("storyForm").addEventListener("submit", async event => {
   const anonymous = $("storyAnonymous").checked;
 
   if (title.length < 3 || content.length < 10) {
-    showMessage("storyMessage", "Judul minimal 3 karakter dan cerita minimal 10 karakter.");
+    showMessage(
+      "storyMessage",
+      "Judul minimal 3 karakter dan cerita minimal 10 karakter."
+    );
     return;
   }
 
@@ -469,13 +504,21 @@ $("storyForm").addEventListener("submit", async event => {
     });
 
     $("storyForm").reset();
-    showMessage("storyMessage", "Cerita berhasil diterbitkan!");
+
+    showMessage(
+      "storyMessage",
+      "Cerita berhasil diterbitkan!"
+    );
 
     await loadStories();
     openPage("explore");
 
   } catch (error) {
-    showMessage("storyMessage", "Gagal: " + errorText(error));
+    showMessage(
+      "storyMessage",
+      "Gagal: " + errorText(error)
+    );
+
     console.error(error);
 
   } finally {
