@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050805">
+  <meta name="description" content="NEXUS - Share Your Experience">
+  <title>NEXUS | Share Your Experience</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand">NEXUS<span>.</span></a>
+  <span class="brand-caption">SHARE YOUR EXPERIENCE</span>
+</header>
+
+<main class="container">
+
+  <!-- AUTHENTICATION -->
+  <section id="authSection" class="auth-card">
+    <div class="eyebrow">WELCOME TO NEXUS</div>
+    <h1>Every story <span>matters.</span></h1>
+    <p class="muted">Masuk atau buat akun untuk berbagi pengalaman.</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="tab active" type="button">LOGIN</button>
+      <button id="registerTab" class="tab" type="button">REGISTER</button>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginEmail">EMAIL</label>
+      <input id="loginEmail" type="email" placeholder="Email kamu" required>
+
+      <label for="loginPass">PASSWORD</label>
+      <input id="loginPass" type="password" placeholder="Password" required>
+
+      <button class="primary full" type="submit">LOGIN →</button>
+      <p id="loginMsg" class="message"></p>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label for="regUser">USERNAME</label>
+      <input id="regUser" type="text" minlength="3" maxlength="30"
+        placeholder="Nama pengguna" required>
+
+      <label for="regEmail">EMAIL</label>
+      <input id="regEmail" type="email" placeholder="Email kamu" required>
+
+      <label for="regPass">PASSWORD</label>
+      <input id="regPass" type="password" minlength="6"
+        placeholder="Minimal 6 karakter" required>
+
+      <label for="regConfirm">CONFIRM PASSWORD</label>
+      <input id="regConfirm" type="password"
+        placeholder="Ulangi password" required>
+
+      <button class="primary full" type="submit">CREATE ACCOUNT +</button>
+      <p id="regMsg" class="message"></p>
+    </form>
+  </section>
+
+  <!-- USER DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="welcome-panel">
+      <div>
+        <div class="eyebrow">NEXUS MEMBER AREA</div>
+        <h1>ACCESS <span>GRANTED.</span></h1>
+        <p>Selamat datang, <strong id="welcome">User</strong>.</p>
+        <p id="userEmail" class="muted"></p>
+      </div>
+      <button id="logout" class="outline-button" type="button">LOGOUT</button>
+    </div>
+
+    <nav class="navigation">
+      <button class="nav-button active" data-page="home">Dashboard</button>
+      <button class="nav-button" data-page="explore">Explore</button>
+      <button class="nav-button" data-page="create">Create Story</button>
+      <button class="nav-button" data-page="about">About</button>
+    </nav>
+
+    <section id="homePage" class="page">
+      <div class="hero">
+        <div class="eyebrow">NEXUS COMMUNITY</div>
+        <h2>YOUR EXPERIENCE.<br><span>YOUR STORY.</span></h2>
+        <p>Every story has a meaning. Every experience matters.</p>
+        <button class="primary" data-go="create">SHARE YOUR STORY ↗</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="eyebrow">COMMUNITY</span>
+          <h3>OPEN</h3>
+          <p>Tempat berbagi pengalaman.</p>
+        </div>
+        <div class="stat-card">
+          <span class="eyebrow">STORIES</span>
+          <h3>EXPLORE</h3>
+          <p>Temukan cerita baru.</p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">LATEST STORIES<span>.</span></h2>
+      <div id="homeFeed" class="story-grid"></div>
+    </section>
+
+    <section id="explorePage" class="page hidden">
+      <div class="page-heading">
+        <div class="eyebrow">DISCOVER SOMETHING NEW</div>
+        <h2>EXPLORE<span>.</span></h2>
+        <p class="muted">Temukan pengalaman dari berbagai orang.</p>
+      </div>
+
+      <input id="searchInput" class="search-input"
+        type="search" placeholder="Cari judul atau isi cerita...">
+
+      <div class="filter-grid">
+        <div>
+          <label for="categoryFilter">CATEGORY</label>
+          <select id="categoryFilter">
+            <option value="all">Semua kategori</option>
+            <option>Life Story</option>
+            <option>Education</option>
+            <option>Technology</option>
+            <option>Adventure</option>
+            <option>Hobby</option>
+            <option>Career</option>
+            <option>Random</option>
+          </select>
+        </div>
+        <div>
+          <label for="visibilityFilter">VISIBILITY</label>
+          <select id="visibilityFilter">
+            <option value="all">Semua cerita</option>
+            <option value="public">Publik</option>
+            <option value="members">Khusus anggota</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="exploreCount" class="muted"></p>
+      <div id="exploreFeed" class="story-grid"></div>
+    </section>
+
+    <section id="createPage" class="page hidden">
+      <div class="page-heading">
+        <div class="eyebrow">NEXUS COMMUNITY</div>
+        <h2>CREATE STORY<span>.</span></h2>
+        <p class="muted">Bagikan pengalamanmu kepada dunia.</p>
+      </div>
+
+      <form id="storyForm" class="form-card">
+        <label for="storyTitle">STORY TITLE</label>
+        <input id="storyTitle" type="text" maxlength="120"
+          placeholder="Judul ceritamu..." required>
+
+        <label for="storyContent">YOUR EXPERIENCE</label>
+        <textarea id="storyContent" maxlength="10000"
+          placeholder="Tuliskan pengalamanmu di sini..." required></textarea>
+
+        <div class="filter-grid">
+          <div>
+            <label for="storyCategory">CATEGORY</label>
+            <select id="storyCategory">
+              <option>Life Story</option>
+              <option>Education</option>
+              <option>Technology</option>
+              <option>Adventure</option>
+              <option>Hobby</option>
+              <option>Career</option>
+              <option>Random</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="storyVisibility">VISIBILITY</label>
+            <select id="storyVisibility">
+              <option value="public">Public</option>
+              <option value="members">Members Only</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-label">
+          <input type="checkbox" id="storyAnonymous">
+          Publikasikan secara anonim
+        </label>
+
+        <button class="primary full" id="publishButton" type="submit">
+          PUBLISH STORY ↗
+        </button>
+        <p id="storyMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="aboutPage" class="page hidden">
+      <div class="hero">
+        <div class="eyebrow">ABOUT US</div>
+        <h2>WHAT IS <span>NEXUS?</span></h2>
+        <p>NEXUS adalah tempat untuk berbagi pengalaman, cerita, dan pengetahuan.</p>
+        <p>Setiap orang memiliki cerita. Di sini, setiap pengalaman memiliki arti.</p>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- PUBLIC EXPLORE -->
+  <section id="publicSection">
+    <div class="page-heading">
+      <div class="eyebrow">NEXUS COMMUNITY</div>
+      <h2>PUBLIC STORIES<span>.</span></h2>
+      <p class="muted">Baca cerita publik tanpa harus masuk akun.</p>
+    </div>
+
+    <input id="publicSearch" class="search-input"
+      type="search" placeholder="Cari cerita publik...">
+
+    <div id="publicFeed" class="story-grid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>NEXUS<span>.</span></strong>
+  <p>EVERY STORY HAS A MEANING.</p>
+  <small>© 2026 NEXUS COMMUNITY</small>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

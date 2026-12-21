@@ -1,0 +1,413 @@
+
+:root {
+  --bg: #050805;
+  --panel: #0b120b;
+  --panel2: #101a10;
+  --green: #39ff14;
+  --border: #245c24;
+  --white: #efffef;
+  --muted: #9caf9c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  color: white;
+  font-size: 27px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 3px;
+}
+
+.brand span, footer strong span {
+  color: var(--green);
+}
+
+.brand-caption, .eyebrow {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  padding: 22px;
+  margin: auto;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+h1 span, h2 span, .section-heading span,
+.page-heading h2 span {
+  color: var(--green);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.auth-card, .form-card, .hero, .stat-card,
+.welcome-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 24px;
+}
+
+.auth-card {
+  max-width: 480px;
+  margin: 35px auto;
+}
+
+.auth-card h1 {
+  margin: 12px 0;
+  font-size: 30px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.tab {
+  flex: 1;
+  background: var(--panel2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.tab.active {
+  background: var(--green);
+  color: black;
+}
+
+label {
+  display: block;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  margin: 16px 0 7px;
+}
+
+input:not([type="checkbox"]), textarea, select {
+  width: 100%;
+  padding: 13px;
+  background: #050905;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 9px #39ff1430;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #789078;
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.primary {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--green);
+  color: #000;
+  font-weight: bold;
+  margin-top: 17px;
+}
+
+.primary:hover {
+  box-shadow: 0 0 15px #39ff1470;
+}
+
+.primary:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.full {
+  width: 100%;
+}
+
+.message {
+  color: var(--green);
+  font-size: 13px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.welcome-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.welcome-panel h1 {
+  margin: 8px 0;
+}
+
+.outline-button {
+  color: var(--green);
+  border: 1px solid var(--green);
+  background: transparent;
+  border-radius: 7px;
+  padding: 10px 15px;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px 0 30px;
+}
+
+.nav-button {
+  color: var(--white);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.nav-button.active, .nav-button:hover {
+  color: black;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.page {
+  margin-top: 25px;
+}
+
+.hero {
+  padding: 35px 25px;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+.stats-grid, .filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat-card h3 {
+  color: var(--green);
+  margin: 10px 0;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-heading {
+  margin: 35px 0 15px;
+}
+
+.page-heading {
+  margin: 20px 0;
+}
+
+.page-heading h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.form-card {
+  margin-top: 20px;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  letter-spacing: 0;
+}
+
+.check-label input {
+  accent-color: var(--green);
+}
+
+.search-input {
+  margin: 15px 0;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.story-card {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.story-card h3 {
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.story-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 9px 0;
+}
+
+.story-excerpt, .story-full {
+  color: var(--white);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.read-button {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 9px 13px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+
+.story-full {
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  padding-top: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  margin-top: 40px;
+}
+
+footer strong {
+  font-size: 23px;
+  color: white;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 7px 0;
+}
+
+footer small {
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 14px;
+  }
+
+  .topbar {
+    padding: 15px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .brand-caption {
+    font-size: 8px;
+  }
+
+  .auth-card, .form-card, .hero, .welcome-panel {
+    padding: 18px;
+  }
+
+  .welcome-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero h2 {
+    font-size: 26px;
+  }
+
+  .stats-grid, .filter-grid, .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-button {
+    width: 100%;
+  }
+}
