@@ -216,14 +216,14 @@ document.querySelectorAll("[data-go]").forEach(button => {
 });
 
 // =====================================
-// STORY CARD
+// STORY CARD + SMOOTH ANIMATION
 // =====================================
 
 function makeStoryCard(story) {
   const card = document.createElement("article");
   card.className = "story-card";
 
-  // Judul cerita
+  // Judul
   const title = document.createElement("h3");
   title.textContent = story.title || "Tanpa judul";
 
@@ -244,28 +244,44 @@ function makeStoryCard(story) {
     (story.category || "Lainnya") + " • " +
     visibility;
 
-  // Isi cerita tersembunyi
+  // Panel animasi
+  const reveal = document.createElement("div");
+  reveal.className = "story-reveal";
+
+  const inner = document.createElement("div");
+  inner.className = "story-reveal-inner";
+
+  // Isi cerita
   const fullText = document.createElement("p");
-  fullText.className = "story-full hidden";
+  fullText.className = "story-full";
   fullText.textContent = story.content || "";
+
+  inner.appendChild(fullText);
+  reveal.appendChild(inner);
 
   // Tombol baca
   const readButton = document.createElement("button");
   readButton.className = "read-button";
   readButton.type = "button";
   readButton.textContent = "READ STORY";
+  readButton.setAttribute("aria-expanded", "false");
 
   readButton.addEventListener("click", () => {
-    const opening = fullText.classList.contains("hidden");
+    const opening = !reveal.classList.contains("open");
 
-    fullText.classList.toggle("hidden", !opening);
+    reveal.classList.toggle("open", opening);
 
     readButton.textContent = opening
       ? "CLOSE STORY"
       : "READ STORY";
+
+    readButton.setAttribute(
+      "aria-expanded",
+      String(opening)
+    );
   });
 
-  card.append(title, meta, readButton, fullText);
+  card.append(title, meta, readButton, reveal);
 
   return card;
 }
@@ -399,6 +415,154 @@ function renderExplore() {
       category === "all" || story.category === category;
 
     const matchesVisibility =
+      visibility === "all" || story.visibility === visibility;
+
+    return matchesSearch && matchesCategory && matchesVisibility;
+  });
+
+  $("exploreCount").textContent =
+    filtered.length + " cerita ditemukan";
+
+  displayStories(
+    "exploreFeed",
+    filtered,
+    "Tidak ada cerita yang cocok dengan pencarian."
+  );
+}
+
+$("searchInput").addEventListener("input", renderExplore);
+$("categoryFilter").addEventListener("change", renderExplore);
+$("visibilityFilter").addEventListener("change", renderExplore);
+
+// =====================================
+// PUBLIC STORIES
+// =====================================
+
+function renderPublicStories() {
+  if (!$("publicFeed")) return;
+
+  const search = $("publicSearch").value.trim().toLowerCase();
+
+  const publicStories = allStories.filter(story => {
+    const title = (story.title || "").toLowerCase();
+    const content = (story.content || "").toLowerCase();
+
+    return story.visibility === "public" &&
+      (title.includes(search) || content.includes(search));
+  });
+
+  displayStories(
+    "publicFeed",
+    publicStories,
+    "Belum ada cerita publik."
+  );
+}
+
+$("publicSearch").addEventListener("input", renderPublicStories);
+
+// =====================================
+// HOME STORIES
+// =====================================
+
+function renderHomeStories() {
+  if (!$("homeFeed")) return;
+
+  displayStories(
+    "homeFeed",
+    allStories.slice(0, 4),
+    "Belum ada cerita. Jadilah yang pertama!"
+  );
+}
+
+// =====================================
+// PUBLISH STORY
+// =====================================
+
+$("storyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage("storyMessage", "Silakan login terlebih dahulu.");
+    return;
+  }
+
+  const title = $("storyTitle").value.trim();
+  const content = $("storyContent").value.trim();
+  const category = $("storyCategory").value;
+  const visibility = $("storyVisibility").value;
+  const anonymous = $("storyAnonymous").checked;
+
+  if (title.length < 3 || content.length < 10) {
+    showMessage(
+      "storyMessage",
+      "Judul minimal 3 karakter dan cerita minimal 10 karakter."
+    );
+    return;
+  }
+
+  const button = $("publishButton");
+  button.disabled = true;
+
+  try {
+    showMessage("storyMessage", "Menerbitkan cerita...");
+
+    await addDoc(collection(db, "posts"), {
+      title,
+      content,
+      category,
+      visibility,
+      anonymous,
+      authorUid: currentUser.uid,
+      authorName: anonymous
+        ? "Anonim"
+        : (currentUser.displayName || "Anggota NEXUS"),
+      createdAt: serverTimestamp()
+    });
+
+    $("storyForm").reset();
+
+    showMessage(
+      "storyMessage",
+      "Cerita berhasil diterbitkan!"
+    );
+
+    await loadStories();
+    openPage("explore");
+
+  } catch (error) {
+    showMessage(
+      "storyMessage",
+      "Gagal: " + errorText(error)
+    );
+
+    console.error(error);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// =====================================
+// AUTHENTICATION STATE
+// =====================================
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+
+  $("authSection").classList.toggle("hidden", !!user);
+  $("dashboard").classList.toggle("hidden", !user);
+  $("publicSection").classList.toggle("hidden", !!user);
+
+  if (user) {
+    $("welcome").textContent = user.displayName || "User";
+    $("userEmail").textContent = user.email || "";
+
+    openPage("home");
+  }
+
+  await loadStories();
+});
+ =
       visibility === "all" || story.visibility === visibility;
 
     return matchesSearch && matchesCategory && matchesVisibility;
