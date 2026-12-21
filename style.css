@@ -411,3 +411,149 @@ footer small {
     width: 100%;
   }
 }
+/* ==============================
+   NEXUS BUTTON ANIMATION
+============================== */
+
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.primary:hover:not(:disabled) {
+  box-shadow:
+    0 0 10px #39ff1480,
+    0 0 25px #39ff1440;
+}
+
+.outline-button:hover,
+.read-button:hover {
+  background: #39ff1418;
+  box-shadow: 0 0 12px #39ff1440;
+}
+
+.nav-button:hover,
+.tab:hover {
+  box-shadow: 0 0 12px #39ff1440;
+}
+
+/* ==============================
+   CARD HOVER EFFECT
+============================== */
+
+.story-card,
+.stat-card,
+.auth-card,
+.form-card,
+.hero {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.story-card:hover,
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+  box-shadow:
+    0 5px 20px #39ff1420,
+    0 0 10px #39ff1415;
+}
+
+.story-card:hover {
+  border-left-color: var(--green);
+}
+
+/* ==============================
+   SKELETON SHIMMER
+============================== */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #142014;
+  border-radius: 6px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #39ff1420,
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Skeleton story card */
+
+.skeleton-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.skeleton-title {
+  height: 20px;
+  width: 70%;
+  margin-bottom: 14px;
+}
+
+.skeleton-meta {
+  height: 11px;
+  width: 45%;
+  margin-bottom: 15px;
+}
+
+.skeleton-text {
+  height: 12px;
+  width: 100%;
+  margin-bottom: 9px;
+}
+
+.skeleton-text.short {
+  width: 65%;
+}
+
+.skeleton-button {
+  height: 34px;
+  width: 110px;
+  margin-top: 15px;
+}
+
+/* ==============================
+   REDUCE MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
